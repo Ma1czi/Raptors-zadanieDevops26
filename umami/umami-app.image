@@ -1,0 +1,5 @@
+[Unit]
+Description=Obraz aplikacji Umami (PostgreSQL)
+
+[Image]
+Image=ghcr.io/umami-software/umami:latest
