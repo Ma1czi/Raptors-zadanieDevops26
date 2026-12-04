@@ -1,0 +1,20 @@
+[Unit]
+Description=Reverse Proxy Traefik (HTTP)
+After=network-online.target podman.socket
+Requires=podman.socket
+
+[Container]
+Image=docker.io/library/traefik:v3.2
+ContainerName=traefik
+Network=umami.network
+PublishPort=80:80
+
+Volume=/run/podman/podman.sock:/var/run/docker.sock:ro
+
+Exec=--providers.docker=true --providers.docker.exposedbydefault=false --providers.docker.network=systemd-umami --entrypoints.web.address=:80
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

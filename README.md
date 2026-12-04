@@ -42,6 +42,21 @@ Wykonanie połączenia ssh używając konta root zaprezentowano na **[Rys. 6]**,
 *Rys. 6: Połączenie ssh do root dla hosta mikolaj-vm*
 
 
+## Zadanie drugie
+
+Wykazanie poprawnie działających serwisów:
+
+![Serwisy](img/systemctl1.png)
+
+![Serwisy](img/systemctl2.png)
+
+Wykazanie poprawnie działającego traefiku z udostępnianiem serwisu umami:
+
+![Traefik](img/umami-curl.png)
+
+
+
+
 
 
 

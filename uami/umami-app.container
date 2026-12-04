@@ -1,0 +1,31 @@
+[Unit]
+Description=Aplikacja analityczna Umami
+After=umami-db.service
+Requires=umami-db.service
+
+[Container]
+Image=umami-app.image
+ContainerName=umami-app
+Network=umami.network
+RunInit=true
+
+Environment=DATABASE_URL=postgresql://umami:umami@umami-db:5432/umami
+Environment=APP_SECRET=9f8e7d6c5b4a3f2e1d0c9b8a7f6e5d4c3b2a1f0e9d8c7b6a5f4e3d2c1b0a9f8e
+Environment=TWO_FACTOR_ENCRYPTION_KEY=1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b
+
+HealthCmd=curl -f http://localhost:3000/api/heartbeat
+HealthInterval=5s
+HealthTimeout=5s
+HealthRetries=5
+
+Label=traefik.enable=true
+Label=traefik.docker.network=systemd-umami
+Label=traefik.http.routers.umami.rule=Host(`umami.mikolaj-bulzacki.local`)
+Label=traefik.http.routers.umami.entrypoints=web
+Label=traefik.http.services.umami.loadbalancer.server.port=3000
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

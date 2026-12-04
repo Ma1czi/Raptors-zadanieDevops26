@@ -1,0 +1,5 @@
+[Unit]
+Description=Siec wewnetrzna dla Umami oraz Traefik
+
+[Network]
+Driver=bridge
